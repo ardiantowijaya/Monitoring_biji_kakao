@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Monitoring Kakao</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="nav-brand">
+        <img src="css/img/logo.png" alt="Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">KakaoMonitor</span>
+          <span class="brand-sub">IoT Monitoring System</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <div class="live-indicator" id="navLiveIndicator">
+          <span class="live-dot" id="navLiveDot"></span>
+          <span class="live-text" id="navLiveText">LIVE</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container dashboard">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title">Dashboard Monitoring</h1>
+        <p class="dashboard-subtitle">Pemantauan real-time parameter pengeringan biji kakao</p>
+      </div>
+      <div class="clock-box">
+        <div id="liveClock">--:--:--</div>
+      </div>
+    </div>
+
+    <!-- Sensor Cards Grid -->
+    <div class="sensors-grid">
+      <div class="sensor-card" id="card-temp">
+        <div class="sensor-header">
+          <div class="sensor-icon icon-temp">🌡️</div>
+          <div class="sensor-status" id="status-temp">--</div>
+        </div>
+        <div class="sensor-body">
+          <div class="sensor-value" id="currentTemp">--</div>
+          <div class="sensor-unit">°C</div>
+        </div>
+        <div class="sensor-footer">
+          <div class="sensor-label">Suhu Pengeringan</div>
+          <div class="sensor-optimal">Optimal: 45–60 °C</div>
+        </div>
+      </div>
+
+      <div class="sensor-card" id="card-hum">
+        <div class="sensor-header">
+          <div class="sensor-icon icon-hum">💧</div>
+          <div class="sensor-status" id="status-hum">--</div>
+        </div>
+        <div class="sensor-body">
+          <div class="sensor-value" id="currentHum">--</div>
+          <div class="sensor-unit">%</div>
+        </div>
+        <div class="sensor-footer">
+          <div class="sensor-label">Kelembaban Udara</div>
+          <div class="sensor-optimal">Optimal: 20–50 %</div>
+        </div>
+      </div>
+
+      <div class="sensor-card" id="card-moisture">
+        <div class="sensor-header">
+          <div class="sensor-icon icon-moisture">🌱</div>
+          <div class="sensor-status" id="status-moisture">--</div>
+        </div>
+        <div class="sensor-body">
+          <div class="sensor-value" id="currentMoisture">--</div>
+          <div class="sensor-unit">%</div>
+        </div>
+        <div class="sensor-footer">
+          <div class="sensor-label">Kadar Air Biji</div>
+          <div class="sensor-optimal">Optimal: 6–8 %</div>
+        </div>
+      </div>
+
+      <div class="sensor-card" id="card-airflow">
+        <div class="sensor-header">
+          <div class="sensor-icon icon-airflow">🌬️</div>
+          <div class="sensor-status" id="status-airflow">--</div>
+        </div>
+        <div class="sensor-body">
+          <div class="sensor-value" id="currentAirFlow">--</div>
+          <div class="sensor-unit">m/s</div>
+        </div>
+        <div class="sensor-footer">
+          <div class="sensor-label">Sirkulasi Udara</div>
+          <div class="sensor-optimal">Optimal: 0.5–2.5 m/s</div>
+        </div>
+      </div>
+
+      <div class="sensor-card" id="card-gas">
+        <div class="sensor-header">
+          <div class="sensor-icon icon-gas">☁️</div>
+          <div class="sensor-status" id="status-gas">--</div>
+        </div>
+        <div class="sensor-body">
+          <div class="sensor-value" id="currentGas">--</div>
+          <div class="sensor-unit">ppm</div>
+        </div>
+        <div class="sensor-footer">
+          <div class="sensor-label">Gas Fermentasi</div>
+          <div class="sensor-optimal">Optimal: 0–300 ppm</div>
+        </div>
+      </div>
+
+      <div class="sensor-card system-card" id="card-system">
+        <div class="sensor-header">
+          <div class="sensor-icon icon-system">📡</div>
+          <div class="sensor-status" id="status-system">--</div>
+        </div>
+        <div class="sensor-body">
+          <div class="system-status-text" id="currentStatus">--</div>
+        </div>
+        <div class="sensor-footer">
+          <div class="sensor-label">Koneksi ESP32</div>
+          <div class="sensor-optimal" id="lastUpdate">Terakhir update: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="section chart-section">
+      <div class="section-header">
+        <h3>📈 Grafik Tren Sensor</h3>
+        <span class="section-badge">24 Jam Terakhir</span>
+      </div>
+      <div class="chart-container">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Quality Analysis Section -->
+    <div class="section quality-section">
+      <div class="section-header">
+        <h3>🔬 Analisis Kualitas Pengeringan</h3>
+      </div>
+      <div class="quality-content">
+        <button id="analyzeBtn" class="btn btn-primary btn-large">
+          <span>🚀</span> Jalankan Analisis
+        </button>
+        <div id="qualityResult" class="quality-result hidden"></div>
+      </div>
+    </div>
+
+    <!-- History Table Section -->
+    <div class="section history-section">
+      <div class="section-header">
+        <h3>📋 Riwayat Data Sensor</h3>
+        <span class="section-badge">20 Data Terakhir</span>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Suhu</th>
+              <th>Kelembaban</th>
+              <th>Kadar Air</th>
+              <th>Sirkulasi</th>
+              <th>Gas</th>
+              <th>Device</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>© 2024 KakaoMonitor — IoT Monitoring Pengeringan Biji Kakao</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/chart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KakaoMonitor — IoT Monitoring Pengeringan Biji Kakao</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="landing-page">
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="container nav-container">
+            <a href="index.html" class="landing-logo">
+                <img src="css/img/logo.png" alt="Logo" class="logo-img">
+                <span class="logo-text">Kakao<span>Monitor</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="#fitur" class="nav-link">Fitur</a>
+                <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
+                <a href="#sensor" class="nav-link">Sensor</a>
+                <a href="login.html" class="btn-nav">Login</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-landing">
+        <div class="hero-bg">
+            <div class="hero-blob blob-1"></div>
+            <div class="hero-blob blob-2"></div>
+            <div class="hero-blob blob-3"></div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Sistem IoT Terintegrasi</span>
+            </div>
+            <h1 class="hero-title">
+                Monitoring Cerdas
+                <span class="gradient-text">Pengeringan Biji Kakao</span>
+            </h1>
+            <p class="hero-desc">
+                Platform berbasis IoT yang memantau suhu, kelembaban, kadar air, sirkulasi udara, dan gas fermentasi
+                secara real-time untuk menghasilkan biji kakao berkualitas premium.
+            </p>
+            <div class="hero-actions">
+                <a href="dashboard.html" class="btn-hero btn-hero-primary">
+                    <span>🚀</span> Mulai Monitoring
+                </a>
+                <a href="#cara-kerja" class="btn-hero btn-hero-outline">
+                    <span>📖</span> Pelajari Lebih Lanjut
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="h-stat">
+                    <div class="h-stat-num">5</div>
+                    <div class="h-stat-label">Sensor Parameter</div>
+                </div>
+                <div class="h-stat">
+                    <div class="h-stat-num">24/7</div>
+                    <div class="h-stat-label">Monitoring Aktif</div>
+                </div>
+                <div class="h-stat">
+                    <div class="h-stat-num">
+                        <1s< /div>
+                            <div class="h-stat-label">Update Real-time</div>
+                    </div>
+                    <div class="h-stat">
+                        <div class="h-stat-num">A+</div>
+                        <div class="h-stat-label">Grade Kualitas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-landing" id="fitur">
+        <div class="container">
+            <div class="section-header-landing">
+                <span class="section-tag">✨ Fitur Unggulan</span>
+                <h2 class="section-title-landing">Semua yang Anda Butuhkan<br>dalam Satu Platform</h2>
+                <p class="section-desc">Kelola proses pengeringan biji kakao dengan lebih efisien dan akurat</p>
+            </div>
+            <div class="features-grid-landing">
+                <div class="feature-card-landing" data-aos="fade-up" data-delay="0">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">📡</div>
+                        <div class="feature-icon-glow"></div>
+                    </div>
+                    <h3>Monitoring Real-time</h3>
+                    <p>Pantau 5 parameter sensor secara langsung melalui dashboard interaktif dengan pembaruan data
+                        setiap detik.</p>
+                    <div class="feature-arrow">→</div>
+                </div>
+                <div class="feature-card-landing" data-aos="fade-up" data-delay="100">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-icon-glow"></div>
+                    </div>
+                    <h3>Analisis Kualitas Otomatis</h3>
+                    <p>Sistem AI menilai grade kualitas A/B/C/D berdasarkan data historis dengan rekomendasi perbaikan
+                        otomatis.</p>
+                    <div class="feature-arrow">→</div>
+                </div>
+                <div class="feature-card-landing" data-aos="fade-up" data-delay="200">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-icon-glow"></div>
+                    </div>
+                    <h3>Notifikasi WhatsApp</h3>
+                    <p>Terima peringatan instan saat parameter keluar dari batas aman dengan cooldown pintar 5 menit.
+                    </p>
+                    <div class="feature-arrow">→</div>
+                </div>
+                <div class="feature-card-landing" data-aos="fade-up" data-delay="300">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">📈</div>
+                        <div class="feature-icon-glow"></div>
+                    </div>
+                    <h3>Grafik & Riwayat Lengkap</h3>
+                    <p>Visualisasi data dengan Chart.js dan tabel riwayat untuk analisis tren pengeringan selama 24 jam.
+                    </p>
+                    <div class="feature-arrow">→</div>
+                </div>
+                <div class="feature-card-landing" data-aos="fade-up" data-delay="400">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">🔐</div>
+                        <div class="feature-icon-glow"></div>
+                    </div>
+                    <h3>Autentikasi Aman</h3>
+                    <p>Sistem login dengan JWT token, enkripsi password bcrypt, dan role-based access control.</p>
+                    <div class="feature-arrow">→</div>
+                </div>
+                <div class="feature-card-landing" data-aos="fade-up" data-delay="500">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-icon-glow"></div>
+                    </div>
+                    <h3>Dashboard Responsif</h3>
+                    <p>Akses dari desktop, tablet, maupun smartphone dengan tampilan yang menyesuaikan otomatis.</p>
+                    <div class="feature-arrow">→</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section-landing section-dark" id="cara-kerja">
+        <div class="container">
+            <div class="section-header-landing">
+                <span class="section-tag section-tag-light">🔄 Cara Kerja</span>
+                <h2 class="section-title-landing">3 Langkah Menuju<br>Kualitas Premium</h2>
+                <p class="section-desc">Proses otomatis dari sensor hingga laporan grade kualitas</p>
+            </div>
+            <div class="steps-row">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">🌡️</div>
+                    <h3>Sensor Mengumpulkan Data</h3>
+                    <p>ESP32 membaca 5 parameter — suhu, kelembaban, kadar air, sirkulasi udara, dan gas fermentasi —
+                        setiap 10 detik.</p>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">☁️</div>
+                    <h3>Data Diproses di Cloud</h3>
+                    <p>Backend Node.js menerima data, menyimpan ke database, memeriksa threshold, dan mengirim
+                        notifikasi jika perlu.</p>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">🎯</div>
+                    <h3>Dapatkan Grade Kualitas</h3>
+                    <p>Analisis otomatis menentukan grade A/B/C/D dengan rekomendasi spesifik untuk meningkatkan hasil
+                        pengeringan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sensors Section -->
+    <section class="section-landing" id="sensor">
+        <div class="container">
+            <div class="section-header-landing">
+                <span class="section-tag">🔬 5 Sensor Parameter</span>
+                <h2 class="section-title-landing">Pemantauan Komprehensif<br>Multi Parameter</h2>
+                <p class="section-desc">Setiap aspek penting pengeringan terpantau dengan akurat</p>
+            </div>
+            <div class="sensors-showcase">
+                <div class="sensor-show-card">
+                    <div class="sensor-show-icon">🌡️</div>
+                    <div class="sensor-show-info">
+                        <h4>Suhu Pengeringan</h4>
+                        <p>Range optimal 45–60°C. Sensor DHT22 dengan akurasi ±0.5°C.</p>
+                        <div class="sensor-show-range">
+                            <span class="range-tag">40°C min</span>
+                            <div class="range-bar">
+                                <div style="width:60%"></div>
+                            </div>
+                            <span class="range-tag">65°C max</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sensor-show-card">
+                    <div class="sensor-show-icon">💧</div>
+                    <div class="sensor-show-info">
+                        <h4>Kelembaban Udara</h4>
+                        <p>Range optimal 20–50%. Penting untuk mencegah pertumbuhan jamur.</p>
+                        <div class="sensor-show-range">
+                            <span class="range-tag">10% min</span>
+                            <div class="range-bar">
+                                <div style="width:57%"></div>
+                            </div>
+                            <span class="range-tag">70% max</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sensor-show-card">
+                    <div class="sensor-show-icon">🌱</div>
+                    <div class="sensor-show-info">
+                        <h4>Kadar Air Biji</h4>
+                        <p>Target 6–8%. Menentukan tingkat kematangan dan daya tahan simpan.</p>
+                        <div class="sensor-show-range">
+                            <span class="range-tag">4% min</span>
+                            <div class="range-bar">
+                                <div style="width:67%"></div>
+                            </div>
+                            <span class="range-tag">10% max</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sensor-show-card">
+                    <div class="sensor-show-icon">🌬️</div>
+                    <div class="sensor-show-info">
+                        <h4>Sirkulasi Udara</h4>
+                        <p>Optimal 0.5–2.5 m/s. Memastikan pengeringan merata pada seluruh biji.</p>
+                        <div class="sensor-show-range">
+                            <span class="range-tag">0.2 m/s</span>
+                            <div class="range-bar">
+                                <div style="width:58%"></div>
+                            </div>
+                            <span class="range-tag">4.0 m/s</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sensor-show-card">
+                    <div class="sensor-show-icon">☁️</div>
+                    <div class="sensor-show-info">
+                        <h4>Gas Fermentasi</h4>
+                        <p>Batas aman <300 ppm. Indikator proses fermentasi yang berjalan optimal.</p>
+                                <div class="sensor-show-range">
+                                    <span class="range-tag">0 ppm</span>
+                                    <div class="range-bar">
+                                        <div style="width:50%"></div>
+                                    </div>
+                                    <span class="range-tag">600 ppm</span>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2>Siap Meningkatkan Kualitas Kakao Anda?</h2>
+                    <p>Dapatkan hasil pengeringan optimal dengan grade A setiap kali menggunakan sistem monitoring
+                        cerdas kami.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="dashboard.html" class="btn-cta btn-cta-primary">
+                        <span>🚀</span> Akses Dashboard
+                    </a>
+                    <a href="login.html" class="btn-cta btn-cta-secondary">
+                        <span>🔑</span> Login Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="landing-logo">
+                        <img src="css/img/logo.png" alt="Logo" class="logo-img">
+                        <span class="logo-text">Kakao<span>Monitor</span></span>
+                    </div>
+                    <p>Sistem monitoring IoT untuk pengeringan biji kakao berkualitas premium. Dibangun dengan teknologi
+                        modern untuk petani dan pengusaha kakao Indonesia.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="index.html">Beranda</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Fitur</h4>
+                    <a href="#fitur">Monitoring Real-time</a>
+                    <a href="#fitur">Analisis Kualitas</a>
+                    <a href="#fitur">Notifikasi WhatsApp</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Teknologi</h4>
+                    <a href="#">Node.js & Express</a>
+                    <a href="#">Socket.io</a>
+                    <a href="#">ESP32 IoT</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 KakaoMonitor. Built with ❤️ for Indonesian cocoa farmers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileToggle').addEventListener('click', () => {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.landing-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'particle';
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.top = Math.random() * 100 + '%';
+            dot.style.width = Math.random() * 6 + 2 + 'px';
+            dot.style.height = dot.style.width;
+            dot.style.animationDelay = Math.random() * 8 + 's';
+            dot.style.animationDuration = Math.random() * 8 + 6 + 's';
+            particlesContainer.appendChild(dot);
+        }
+
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card-landing, .step-card, .sensor-show-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
